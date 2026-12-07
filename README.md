@@ -18,15 +18,15 @@ reCAPTCHA v2의 이미지 문제는 사람은 쉽게 풀지만 봇은 풀기 어
 
 **FGSM**
 
-$$x_{adv} = \mathrm{clip}_{[-1,\,1]}\big(x + \varepsilon \cdot \mathrm{sign}(\nabla_x L)\big)$$
+$$x_{adv} = \mathrm{clip}_{[-1, 1]}\big(x + \varepsilon \cdot \mathrm{sign}(\nabla_x L)\big)$$
 
 **MiPGD** (반복 $T$회)
 
-$$v \leftarrow \beta v + (1-\beta)\,\varepsilon\,\mathrm{sign}(\nabla_x L), \quad v \leftarrow \mathrm{clip}_{[-\varepsilon,\,\varepsilon]}(v), \quad x \leftarrow x + \alpha\,\mathrm{sign}(v)$$
+$$v \leftarrow \beta v + (1-\beta)\ \varepsilon\ \mathrm{sign}(\nabla_x L), \quad v \leftarrow \mathrm{clip}_{[-\varepsilon, \varepsilon]}(v), \quad x \leftarrow x + \alpha\ \mathrm{sign}(v)$$
 
 **MiPGDGradS**
 
-$$v \leftarrow \beta v + (1-\beta)\,\varepsilon\,\mathrm{sign}(\nabla_x L)\odot(\nabla_x L)^2$$
+$$v \leftarrow \beta v + (1-\beta)\ \varepsilon\ \mathrm{sign}(\nabla_x L)\odot(\nabla_x L)^2$$
 
 나머지 단계는 MiPGD와 같습니다.
 
