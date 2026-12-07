@@ -12,9 +12,9 @@ reCAPTCHA v2의 이미지 문제는 사람은 쉽게 풀지만 봇은 풀기 어
 
 | 노트북 | 방법 | 섭동 갱신 방식 |
 |---|---|---|
-| `fgsm_w__TF.ipynb` | FGSM (기준선) | 기울기 부호 방향으로 한 번 이동 |
-| `pgd_w__momentum.ipynb` | MiPGD | 기울기 부호를 모멘텀으로 누적하며 반복 |
-| `pgd_w__gradS.ipynb` | MiPGDGradS | MiPGD의 누적 항에 기울기 제곱을 곱함 |
+| `01_fgsm.ipynb` | FGSM (기준선) | 기울기 부호 방향으로 한 번 이동 |
+| `02_mipgd.ipynb` | MiPGD | 기울기 부호를 모멘텀으로 누적하며 반복 |
+| `03_mipgd_grads.ipynb` | MiPGDGradS | MiPGD의 누적 항에 기울기 제곱을 곱함 |
 
 **FGSM**
 
@@ -64,7 +64,7 @@ $$v \leftarrow \beta v + (1-\beta)\ \varepsilon\ \mathrm{sign}(\nabla_x L)\odot(
 
 1. Google Colab에서 노트북을 엽니다.
 2. 노트북은 Google Drive를 마운트한 뒤 공유 드라이브의 `test.jpg` 한 장을 입력으로 사용합니다. `#Call Data` 셀의 경로를 `dataset` 폴더 안의 원하는 이미지로 바꿔서 실행하세요.
-3. 위에서부터 차례로 셀을 실행합니다. TensorFlow, NumPy, Matplotlib, Pillow, tqdm이 필요하며 Colab에는 기본으로 설치되어 있습니다.
+3. 위에서부터 차례로 셀을 실행합니다. TensorFlow, NumPy, Matplotlib, Pillow, tqdm이 필요하며(`requirements.txt`) Colab에는 기본으로 설치되어 있습니다.
 
 ## 폴더 구조
 
@@ -74,7 +74,8 @@ $$v \leftarrow \beta v + (1-\beta)\ \varepsilon\ \mathrm{sign}(\nabla_x L)\odot(
 │   └── Google_Recaptcha_V2_Images_Dataset/
 │       ├── images/        # 카테고리별 이미지 (12개 카테고리)
 │       └── labels/        # Chimney, Crosswalk, Stair 바운딩 박스 라벨
-├── fgsm_w__TF.ipynb       # FGSM
-├── pgd_w__momentum.ipynb  # MiPGD
-└── pgd_w__gradS.ipynb     # MiPGDGradS
+├── 01_fgsm.ipynb          # FGSM
+├── 02_mipgd.ipynb         # MiPGD
+├── 03_mipgd_grads.ipynb   # MiPGDGradS
+└── requirements.txt
 ```
